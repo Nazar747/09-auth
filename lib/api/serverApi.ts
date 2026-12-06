@@ -1,24 +1,11 @@
-import axios from "axios";
+import { User } from "@/types/user";
+import { api } from "./api";
 import type { Note } from "@/types/note";
-
-const myKey = process.env.NEXT_PUBLIC_NOTEHUB_TOKEN;
-
-const api = axios.create({
-  baseURL: "https://notehub-public.goit.study/api",
-  headers: {
-    Authorization: `Bearer ${myKey}`,
-  },
-});
+import { cookies } from "next/headers";
 
 interface FetchNotesResponse {
   notes: Note[];
   totalPages: number;
-}
-
-interface CreateNoteParams {
-  title: string;
-  content: string;
-  tag: Note["tag"];
 }
 
 export async function fetchNotes(
@@ -43,12 +30,22 @@ export async function fetchNoteById(id: Note["id"]): Promise<Note> {
   return data;
 }
 
-export async function createNote(newNote: CreateNoteParams): Promise<Note> {
-  const { data } = await api.post<Note>("/notes", newNote);
+export async function checkSession() {
+  const cookieStore = await cookies();
+  const { data } = await api.get("/auth/session", {
+    headers: {
+      Cookie: cookieStore.toString(),
+    },
+  });
   return data;
 }
 
-export async function deleteNote(id: Note["id"]): Promise<Note> {
-  const { data } = await api.delete<Note>(`/notes/${id}`);
+export async function getMe(): Promise<User> {
+  const cookieStore = await cookies();
+  const { data } = await api.get<User>("/users/me", {
+    headers: {
+      Cookie: cookieStore.toString(),
+    },
+  });
   return data;
 }

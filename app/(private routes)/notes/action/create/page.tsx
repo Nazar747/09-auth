@@ -1,4 +1,4 @@
-import css from "@/app/notes/action/create/CreateNote.module.css";
+import css from "@/app/(private routes)/notes/action/create/CreateNote.module.css";
 import { Metadata } from "next";
 import CreateNoteClient from "./CreateNote.client";
 

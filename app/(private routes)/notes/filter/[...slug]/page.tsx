@@ -23,7 +23,7 @@ export async function generateMetadata({
     openGraph: {
       title: `Notes - ${tag}`,
       description: `Browse notes tagged with ${tag.toLowerCase()}.`,
-      url: `https://08-zustand-two-flax.vercel.app/notes/filter/${slug[0]}`,
+      url: `https://09-auth-steel-mu.vercel.app/notes/filter/${slug[0]}`,
       images: [
         {
           url: `https://ac.goit.global/fullstack/react/notehub-og-meta.jpg`,

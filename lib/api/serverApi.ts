@@ -14,6 +14,7 @@ export async function fetchNotes(
   search: string,
   tag?: string,
 ): Promise<FetchNotesResponse> {
+  const cookieStore = await cookies();
   const { data } = await api.get<FetchNotesResponse>("/notes", {
     params: {
       page,
@@ -21,23 +22,27 @@ export async function fetchNotes(
       search,
       tag,
     },
+    headers: { Cookie: cookieStore.toString() },
   });
   return data;
 }
 
 export async function fetchNoteById(id: Note["id"]): Promise<Note> {
-  const { data } = await api.get<Note>(`/notes/${id}`);
+  const cookieStore = await cookies();
+  const { data } = await api.get<Note>(`/notes/${id}`, {
+    headers: { Cookie: cookieStore.toString() },
+  });
   return data;
 }
 
 export async function checkSession() {
   const cookieStore = await cookies();
-  const { data } = await api.get("/auth/session", {
+  const res = await api.get("/auth/session", {
     headers: {
       Cookie: cookieStore.toString(),
     },
   });
-  return data;
+  return res;
 }
 
 export async function getMe(): Promise<User> {
